@@ -280,6 +280,7 @@ footer.site-foot{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:va
 
 /* видео в новостях */
 .newsvid{display:block;width:100%;max-width:22rem;margin:1.2rem 0 0;border-radius:12px;border:1px solid var(--line);background:#000}
+.invitation-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.home-invitation h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15}.home-invitation .news-instagram{margin-top:0}@media(max-width:760px){.invitation-grid{grid-template-columns:1fr;gap:1.5rem}}
 .news-instagram{display:block;width:100%;max-width:34rem;height:740px;margin:1.2rem 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 .news-live{width:100%;max-width:34rem;margin:1.2rem 0 0}
 .news-live iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
@@ -793,8 +794,24 @@ function homeArticles(){
   </section>`;
 }
 
+function homeInvitation(){
+  const n = NEWS.find(item => item.instagram === "DgX09RZRLc6");
+  if(!n || Date.now() > new Date("2026-12-13T00:00:00-05:00").getTime()) return '';
+  return `<section class="band home-invitation"><div class="wrap invitation-grid">
+    <div class="prose">
+      <p class="kicker">${bi("Рождество · 10–12 декабря 2026","Christmas · December 10–12, 2026")}</p>
+      <h2>${bi("Приглашаем на «Путешествие в Вифлеем»","Join us for Walk Through Bethlehem")}</h2>
+      <p>${bi(esc(n.ru.text),esc(n.en.text))}</p>
+      <p>${bi("Вход свободный. Постановка длится около 30 минут и начинается каждые полчаса.","Free admission. Each presentation lasts about 30 minutes, with a new start every half hour.")}</p>
+      <p>${bi("10 декабря: 19:00–21:00. 11 и 12 декабря: 18:00–21:00.","December 10: 7–9 PM. December 11 and 12: 6–9 PM.")}<br>701 Formosa Ave., Winter Park, FL 32789</p>
+      <p class="btns"><a class="btn btn-a" href="#/novosti">${bi("Подробности и расписание","Details and schedule")}</a><a class="btn btn-b" href="${MAPS}" target="_blank" rel="noopener">${bi("Построить маршрут","Get directions")}</a></p>
+    </div>
+    <div>${instagramBlock(n.instagram)}</div>
+  </div></section>`;
+}
 function pageHome(){
   return `
+  ${homeInvitation()}
   <section class="hero hero--video">
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="metadata" poster="/img/001.jpg" tabindex="-1">
