@@ -280,6 +280,7 @@ footer.site-foot{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:va
 
 /* видео в новостях */
 .newsvid{display:block;width:100%;max-width:22rem;margin:1.2rem 0 0;border-radius:12px;border:1px solid var(--line);background:#000}
+.news-instagram{display:block;width:100%;max-width:34rem;height:740px;margin:1.2rem 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 .news-live{width:100%;max-width:34rem;margin:1.2rem 0 0}
 .news-live iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
 .news-live a{display:inline-block;margin-top:.7rem;color:var(--pine)}
@@ -363,6 +364,7 @@ const NEWS = [
   "alt_ru": "Афиша рождественской постановки «Путешествие в Вифлеем» 10–12 декабря 2026 года",
   "alt_en": "Russian-language poster for Walk Through Bethlehem, December 10–12, 2026",
   "poster": true,
+  "instagram": "DgX09RZRLc6",
   "sourceUrl": "https://www.instagram.com/p/DgX09RZRLc6/",
   "sourceLabel": {
     "ru": "Смотреть приглашение в Instagram",
@@ -874,6 +876,11 @@ function youtubeBlock(id, labelRu, labelEn){
   return `<div class="news-live"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(lang === "en" ? (labelEn || "Spasenie Church livestream") : (labelRu || "Прямой эфир церкви «Спасение»"))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><a href="${url}" target="_blank" rel="noopener noreferrer">${bi(esc(labelRu || "Открыть эфир на YouTube"),esc(labelEn || "Watch on YouTube"))}</a></div>`;
 }
 
+function instagramBlock(id){
+  if(!/^[A-Za-z0-9_-]+$/.test(id)) return '';
+  const title = lang === "en" ? "Watch the church’s Instagram video" : "Смотреть видео церкви из Instagram";
+  return `<iframe class="news-instagram" src="https://www.instagram.com/p/${id}/embed/" title="${esc(title)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+}
 function pageNews(){
   const items = NEWS.map(n => `
     <article class="post">
@@ -882,7 +889,7 @@ function pageNews(){
         ${n.draft ? '<span class="draft">'+bi("заглушка","placeholder")+'</span>' : ''}
         <h2>${bi(esc(n.ru.title), esc(n.en.title))}</h2>
         <p>${bi(esc(n.ru.text), esc(n.en.text))}</p>
-        ${n.noMedia ? '' : n.youtube ? youtubeBlock(n.youtube, n.videoLabel?.ru, n.videoLabel?.en) : n.video ? videoBlock(n.video, newsImage(n)) : n.poster && n.sourceUrl ? `<a href="${attr(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">${photoBlock(newsImage(n), newsAlt(n))}</a>` : photoBlock(newsImage(n), newsAlt(n))}
+        ${n.noMedia ? '' : n.instagram ? instagramBlock(n.instagram) : n.youtube ? youtubeBlock(n.youtube, n.videoLabel?.ru, n.videoLabel?.en) : n.video ? videoBlock(n.video, newsImage(n)) : n.poster && n.sourceUrl ? `<a href="${attr(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">${photoBlock(newsImage(n), newsAlt(n))}</a>` : photoBlock(newsImage(n), newsAlt(n))}
         ${(n[lang]?.body || []).map(p => `<p>${esc(p)}</p>`).join("")}
         ${n.recordings?.length ? `<ul>${n.recordings.map(v => `<li><a href="https://www.youtube.com/watch?v=${attr(v.id)}" target="_blank" rel="noopener noreferrer">${esc(v[lang])}</a></li>`).join("")}</ul>` : ''}
         ${n.sourceUrl ? `<p><a href="${attr(n.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(n.sourceLabel?.[lang] || (lang === "en" ? "Original announcement" : "Оригинальное объявление"))}</a></p>` : ''}
