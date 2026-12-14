@@ -366,6 +366,7 @@ const NEWS = [
   "alt_en": "Walk Through Bethlehem event poster, December 10–12, 2026",
   "poster": true,
   "instagram": "Dgy8LUxOP2J",
+  "cardNoMedia": true,
   "sourceUrl": "https://www.instagram.com/p/Dgy8LUxOP2J/",
   "sourceLabel": {
     "ru": "Смотреть новый ролик церкви в Instagram",
@@ -397,6 +398,7 @@ const NEWS = [
   "alt_en": "Walk Through Bethlehem event poster, December 10–12, 2026",
   "poster": true,
   "instagram": "DgtxI7fOorG",
+  "cardNoMedia": true,
   "sourceUrl": "https://www.instagram.com/churchspasenie/reel/DgtxI7fOorG/",
   "sourceLabel": {
     "ru": "Смотреть подготовку в Instagram",
@@ -808,7 +810,7 @@ function homeNews(){
 
   const cards = recent.map(n => `
     <a class="ncard" href="#/novosti">
-      ${n.noMedia ? '' : '<span class="ncard-img'+(n.poster ? ' ncard-img--poster' : '')+'">'+(newsImage(n) ? '<img src="'+newsImage(n)+'" alt="'+newsAlt(n)+'" loading="lazy">' : '<span class="ph">'+bi("фотография","photo")+'</span>')+'</span>'}
+      ${n.noMedia || n.cardNoMedia ? '' : '<span class="ncard-img'+(n.poster ? ' ncard-img--poster' : '')+'">'+(newsImage(n) ? '<img src="'+newsImage(n)+'" alt="'+newsAlt(n)+'" loading="lazy">' : '<span class="ph">'+bi("фотография","photo")+'</span>')+'</span>'}
       <time>${fmtDate(n.date)}</time>
       <h3>${bi(esc(n.ru.title), esc(n.en.title))}</h3>
       <p>${bi(esc(n.ru.text), esc(n.en.text))}</p>
