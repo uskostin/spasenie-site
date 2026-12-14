@@ -359,6 +359,33 @@ const POSTER_ORKESTR = "img/003.jpg";
 
 const NEWS = [
 {
+  "date": "2026-12-14",
+  "eventDate": "2026-12-20",
+  "instagram": "Dg7w2A8RztD",
+  "instagramMedia": "photo",
+  "sourceUrl": "https://www.instagram.com/p/Dg7w2A8RztD/",
+  "sourceLabel": {
+    "ru": "Открыть афишу в Instagram",
+    "en": "View the invitation on Instagram"
+  },
+  "ru": {
+    "title": "«Рождество детскими голосами»: 20 декабря в 13:00",
+    "text": "В воскресенье, 20 декабря, в 13:00 в церкви «Спасение» пройдёт рождественское богослужение с участием детей и молодёжи. Приглашаются семьи и друзья.",
+    "body": [
+      "Дети и молодёжь расскажут историю рождения Иисуса Христа. Приглашение и афиша опубликованы в официальном Instagram церкви.",
+      "Адрес: 701 Formosa Avenue, Winter Park, FL 32789. Начало — 13:00 по местному времени."
+    ]
+  },
+  "en": {
+    "title": "Christmas in children’s voices: December 20 at 1 PM",
+    "text": "Spasenie Church invites families and friends to a Christmas service with children and young people on Sunday, December 20, at 1 PM.",
+    "body": [
+      "Children and young people will share the story of Jesus Christ’s birth. The church has published the invitation and original Russian-language poster on its official Instagram account.",
+      "Address: 701 Formosa Avenue, Winter Park, FL 32789. The service begins at 1 PM local time."
+    ]
+  }
+},
+{
   "date": "2026-12-11",
   "eventDate": "2026-12-12",
   "photo": "img/bethlehem-christmas-2026.jpg",
@@ -815,7 +842,7 @@ function homeNews(){
       <time>${fmtDate(n.date)}</time>
       <h3><a href="#/novosti">${bi(esc(n.ru.title), esc(n.en.title))}</a></h3>
       <p>${bi(esc(n.ru.text), esc(n.en.text))}</p>
-      ${n.sourceUrl ? `<p><a class="btn btn-b" href="${attr(n.sourceUrl)}" target="_blank" rel="noopener">${n.instagram ? bi("Смотреть видео в Instagram","Watch video on Instagram") : bi(n.sourceLabel?.ru || "Открыть источник",n.sourceLabel?.en || "Open source")}</a></p>` : ''}
+      ${n.sourceUrl ? `<p><a class="btn btn-b" href="${attr(n.sourceUrl)}" target="_blank" rel="noopener">${n.instagram && n.instagramMedia !== "photo" ? bi("Смотреть видео в Instagram","Watch video on Instagram") : bi(n.sourceLabel?.ru || "Открыть источник",n.sourceLabel?.en || "Open source")}</a></p>` : ''}
     </article>`).join("");
 
   return `
@@ -936,7 +963,7 @@ function youtubeBlock(id, labelRu, labelEn){
 
 function instagramBlock(id){
   if(!/^[A-Za-z0-9_-]+$/.test(id)) return '';
-  const title = lang === "en" ? "Watch the church’s Instagram video" : "Смотреть видео церкви из Instagram";
+  const title = lang === "en" ? "Spasenie Church Instagram post" : "Публикация церкви «Спасение» в Instagram";
   return `<iframe class="news-instagram" src="https://www.instagram.com/p/${id}/embed/" title="${esc(title)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
 function pageNews(){
