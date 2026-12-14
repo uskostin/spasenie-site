@@ -809,12 +809,13 @@ function homeNews(){
   }
 
   const cards = recent.map(n => `
-    <a class="ncard" href="#/novosti">
+    <article class="ncard">
       ${n.noMedia || n.cardNoMedia ? '' : '<span class="ncard-img'+(n.poster ? ' ncard-img--poster' : '')+'">'+(newsImage(n) ? '<img src="'+newsImage(n)+'" alt="'+newsAlt(n)+'" loading="lazy">' : '<span class="ph">'+bi("фотография","photo")+'</span>')+'</span>'}
       <time>${fmtDate(n.date)}</time>
-      <h3>${bi(esc(n.ru.title), esc(n.en.title))}</h3>
+      <h3><a href="#/novosti">${bi(esc(n.ru.title), esc(n.en.title))}</a></h3>
       <p>${bi(esc(n.ru.text), esc(n.en.text))}</p>
-    </a>`).join("");
+      ${n.sourceUrl ? `<p><a class="btn btn-b" href="${attr(n.sourceUrl)}" target="_blank" rel="noopener">${n.instagram ? bi("Смотреть видео в Instagram","Watch video on Instagram") : bi(n.sourceLabel?.ru || "Открыть источник",n.sourceLabel?.en || "Open source")}</a></p>` : ''}
+    </article>`).join("");
 
   return `
   <section class="band">
