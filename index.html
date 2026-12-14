@@ -281,6 +281,7 @@ footer.site-foot{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:va
 /* видео в новостях */
 .newsvid{display:block;width:100%;max-width:22rem;margin:1.2rem 0 0;border-radius:12px;border:1px solid var(--line);background:#000}
 .invitation-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}.home-invitation h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15}.home-invitation .news-instagram{margin-top:0}@media(max-width:760px){.invitation-grid{grid-template-columns:1fr;gap:1.5rem}}
+.ncard .news-instagram{height:600px;margin:0 0 1rem;max-width:100%}
 .news-instagram{display:block;width:100%;max-width:34rem;height:740px;margin:1.2rem 0 0;border:1px solid var(--line);border-radius:12px;background:#fff}
 .news-live{width:100%;max-width:34rem;margin:1.2rem 0 0}
 .news-live iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
@@ -810,7 +811,7 @@ function homeNews(){
 
   const cards = recent.map(n => `
     <article class="ncard">
-      ${n.noMedia || n.cardNoMedia ? '' : '<span class="ncard-img'+(n.poster ? ' ncard-img--poster' : '')+'">'+(newsImage(n) ? '<img src="'+newsImage(n)+'" alt="'+newsAlt(n)+'" loading="lazy">' : '<span class="ph">'+bi("фотография","photo")+'</span>')+'</span>'}
+      ${n.noMedia ? '' : n.instagram ? instagramBlock(n.instagram) : n.youtube ? youtubeBlock(n.youtube,n.videoLabel?.ru,n.videoLabel?.en) : n.cardNoMedia ? '' : '<span class="ncard-img'+(n.poster ? ' ncard-img--poster' : '')+'">'+(newsImage(n) ? '<img src="'+newsImage(n)+'" alt="'+newsAlt(n)+'" loading="lazy">' : '<span class="ph">'+bi("фотография","photo")+'</span>')+'</span>'}
       <time>${fmtDate(n.date)}</time>
       <h3><a href="#/novosti">${bi(esc(n.ru.title), esc(n.en.title))}</a></h3>
       <p>${bi(esc(n.ru.text), esc(n.en.text))}</p>
