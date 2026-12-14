@@ -847,24 +847,8 @@ function homeArticles(){
   </section>`;
 }
 
-function homeInvitation(){
-  const n = NEWS.find(item => item.instagram === "DgX09RZRLc6");
-  if(!n) return '';
-  return `<section class="band home-invitation"><div class="wrap invitation-grid">
-    <div class="prose">
-      <p class="kicker">${bi("Рождество · 10–12 декабря 2026","Christmas · December 10–12, 2026")}</p>
-      <h2>${bi("«Путешествие в Вифлеем»: декабрьские новости","Walk Through Bethlehem: December updates")}</h2>
-      <p>${bi("10–12 декабря в церкви «Спасение» проходила рождественская постановка «Путешествие в Вифлеем». В новостях сохранены приглашение, кадры подготовки и видео церкви.","Spasenie Church hosted Walk Through Bethlehem on December 10–12. Find the invitation, preparation footage and church videos in our news section.")}</p>
-      <p>${bi("Вход был свободным. Показы длились около 30 минут и начинались каждые полчаса.","Admission was free. Presentations lasted about 30 minutes, with starts every half hour.")}</p>
-      <p>${bi("10 декабря: 19:00–21:00. 11 и 12 декабря: 18:00–21:00.","December 10: 7–9 PM. December 11 and 12: 6–9 PM.")}<br>701 Formosa Ave., Winter Park, FL 32789</p>
-      <p class="btns"><a class="btn btn-a" href="#/novosti">${bi("Все декабрьские новости","December news and videos")}</a><a class="btn btn-b" href="${MAPS}" target="_blank" rel="noopener">${bi("Построить маршрут","Get directions")}</a></p>
-    </div>
-    <div>${instagramBlock(n.instagram)}</div>
-  </div></section>`;
-}
 function pageHome(){
   return `
-  ${homeInvitation()}
   <section class="hero hero--video">
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="metadata" poster="/img/001.jpg" tabindex="-1">
