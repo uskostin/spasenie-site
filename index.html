@@ -95,6 +95,11 @@ body.lang-ru .lang a[data-lang="ru"],body.lang-en .lang a[data-lang="en"]{color:
 @media (max-width:420px){.head-in{gap:.5rem}.brand i{display:none}}
 
 /* hero */
+.christmas-banner{background:var(--contrast);color:var(--on-contrast);padding:1rem 0}
+.christmas-banner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.5rem}
+.christmas-banner h2{font-size:clamp(1.25rem,3vw,1.65rem);margin:0 0 .2rem}
+.christmas-banner p{margin:.15rem 0}
+.christmas-banner a{color:inherit;text-underline-offset:.2em}
 .hero{padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,5vw,4rem)}
 .kicker{color:var(--stone);font-size:.95rem;margin:0 0 2.2rem}
 .slot{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:clamp(1rem,4vw,2.6rem);align-items:end;padding-bottom:1.1rem;border-bottom:1px solid var(--line);margin-bottom:1.1rem}
@@ -925,6 +930,16 @@ function homeArticles(){
 
 function pageHome(){
   return `
+  <section class="christmas-banner" aria-labelledby="home-christmas-title">
+    <div class="wrap">
+      <div>
+        <h2 id="home-christmas-title">${bi("Рождественское богослужение", "Christmas service")}</h2>
+        <p><strong><time datetime="2026-12-25T19:00:00-05:00">${bi("Пятница, 25 декабря · 19:00", "Friday, December 25 · 7 PM")}</time></strong></p>
+        <p>701 Formosa Avenue, Winter Park, FL 32789</p>
+      </div>
+      <a href="${MAPS}" target="_blank" rel="noopener">${bi("Построить маршрут", "Get directions")}</a>
+    </div>
+  </section>
   <section class="hero hero--video">
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="metadata" poster="/img/001.jpg" tabindex="-1">
