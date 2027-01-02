@@ -303,7 +303,7 @@ footer.site-foot{border-top:1px solid var(--line);padding:1.8rem 0 3rem;color:va
 .hidden{display:none !important}
 </style>
 <script src="/analytics.js" defer></script>
-<script src="/home-article-feed.js?v=f8effb4b1b4e"></script>
+<script src="/home-article-feed.js?v=af36124d1615"></script>
 </head>
 <body class="lang-en">
 
@@ -868,7 +868,7 @@ function heroFigure(){
 /* Три последние новости остаются на главной до появления новых записей.
    Дата публикации и дата события не скрывают новости автоматически. */
 function homeNews(){
-  const recent = [...NEWS].sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
+  const recent = NEWS.filter(n => !/рождеств|вифлеем|christmas|bethlehem/i.test(n.ru.title + " " + n.en.title)).sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
 
   if (!recent.length){
     return `
@@ -930,16 +930,6 @@ function homeArticles(){
 
 function pageHome(){
   return `
-  <section class="christmas-banner" aria-labelledby="home-christmas-title">
-    <div class="wrap">
-      <div>
-        <h2 id="home-christmas-title">${bi("Рождественское богослужение", "Christmas service")}</h2>
-        <p><strong><time datetime="2026-12-25T19:00:00-05:00">${bi("Пятница, 25 декабря · 19:00", "Friday, December 25 · 7 PM")}</time></strong></p>
-        <p>701 Formosa Avenue, Winter Park, FL 32789</p>
-      </div>
-      <a href="${MAPS}" target="_blank" rel="noopener">${bi("Построить маршрут", "Get directions")}</a>
-    </div>
-  </section>
   <section class="hero hero--video">
     <div class="hero-video" aria-hidden="true">
       <video autoplay muted loop playsinline preload="metadata" poster="/img/001.jpg" tabindex="-1">
